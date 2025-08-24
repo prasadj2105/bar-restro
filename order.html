@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Online - Bar and Restaurant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Order Online</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="order.html">Order Online</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <div class="order-container">
+            <div class="menu-items">
+                <h2>Select Items</h2>
+                <div class="menu-category">
+                    <h3>Appetizers</h3>
+                    <div class="item" data-name="Bruschetta Classica" data-price="12">
+                        <span>Bruschetta Classica - $12</span>
+                        <button onclick="addToCart('Bruschetta Classica', 12)">Add to Cart</button>
+                    </div>
+                    <div class="item" data-name="Calamari Fritti" data-price="16">
+                        <span>Calamari Fritti - $16</span>
+                        <button onclick="addToCart('Calamari Fritti', 16)">Add to Cart</button>
+                    </div>
+                    <div class="item" data-name="Burrata Caprese" data-price="18">
+                        <span>Burrata Caprese - $18</span>
+                        <button onclick="addToCart('Burrata Caprese', 18)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="menu-category">
+                    <h3>Main Courses</h3>
+                    <div class="item" data-name="Filet Mignon" data-price="38">
+                        <span>Filet Mignon - $38</span>
+                        <button onclick="addToCart('Filet Mignon', 38)">Add to Cart</button>
+                    </div>
+                    <div class="item" data-name="Grilled Salmon" data-price="32">
+                        <span>Grilled Salmon - $32</span>
+                        <button onclick="addToCart('Grilled Salmon', 32)">Add to Cart</button>
+                    </div>
+                    <div class="item" data-name="Lobster Pasta" data-price="42">
+                        <span>Lobster Pasta - $42</span>
+                        <button onclick="addToCart('Lobster Pasta', 42)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="menu-category">
+                    <h3>Drinks</h3>
+                    <div class="item" data-name="Classic Mojito" data-price="14">
+                        <span>Classic Mojito - $14</span>
+                        <button onclick="addToCart('Classic Mojito', 14)">Add to Cart</button>
+                    </div>
+                    <div class="item" data-name="Old Fashioned" data-price="16">
+                        <span>Old Fashioned - $16</span>
+                        <button onclick="addToCart('Old Fashioned', 16)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cart-section">
+                <h2>Your Order</h2>
+                <div id="cart-items"></div>
+                <div class="cart-total">
+                    <h3>Total: $<span id="total-amount">0</span></h3>
+                </div>
+                <button onclick="placeOrder()" class="order-btn">Place Order</button>
+            </div>
+        </div>
+
+        <div id="order-form" style="display: none;">
+            <h2>Complete Your Order</h2>
+            <form id="customer-form">
+                <input type="text" placeholder="Full Name" required>
+                <input type="tel" placeholder="Phone Number" required>
+                <input type="email" placeholder="Email" required>
+                <textarea placeholder="Delivery Address" required></textarea>
+                <button type="submit">Confirm Order</button>
+            </form>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2023 Bar and Restaurant. All rights reserved.</p>
+    </footer>
+
+    <script>
+        let cart = [];
+        let total = 0;
+
+        function addToCart(name, price) {
+            cart.push({name, price});
+            total += price;
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            const totalAmount = document.getElementById('total-amount');
+            
+            cartItems.innerHTML = '';
+            cart.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'cart-item';
+                itemElement.innerHTML = `
+                    <span>${item.name}</span>
+                    <span>$${item.price}</span>
+                `;
+                cartItems.appendChild(itemElement);
+            });
+            
+            totalAmount.textContent = total;
+        }
+
+        function placeOrder() {
+            if (cart.length === 0) {
+                alert('Please add items to your cart first.');
+                return;
+            }
+            
+            document.querySelector('.order-container').style.display = 'none';
+            document.getElementById('order-form').style.display = 'block';
+        }
+
+        document.getElementById('customer-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Order placed successfully! We will contact you shortly for confirmation.');
+            cart = [];
+            total = 0;
+            updateCart();
+            this.reset();
+            document.querySelector('.order-container').style.display = 'flex';
+            document.getElementById('order-form').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
